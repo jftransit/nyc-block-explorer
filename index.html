@@ -80,6 +80,19 @@ section.blk h3{margin:0 0 10px;font-size:20px}section.blk p{color:#cbd5e1;line-h
 .bottomnav button.on{background:#fbbf24;color:#111827}
 footer{color:#94a3b8;font-size:13px;line-height:1.6;padding:22px 2px}
 .hidden{display:none!important}
+
+.addrbox{background:linear-gradient(150deg,#14532d,#0f766e);border:2px solid #fbbf24;border-radius:20px;padding:16px;margin:14px 0}
+.addrbox h3{margin:0 0 6px;font-size:21px}.addrbox p{margin:0 0 12px;color:#dcfce7;line-height:1.45;font-size:14px}
+.addrrow{display:flex;gap:8px}.addrrow input{flex:1;min-width:0;min-height:54px;border-radius:14px;border:2px solid #fff;background:#fff;color:#111827;padding:0 14px;font-size:16px;font-weight:600}
+.addrrow button{min-height:54px;border-radius:14px;border:0;background:#fbbf24;color:#111827;font-weight:900;padding:0 18px;font-size:16px}
+.suggest{margin-top:8px;display:grid;gap:6px}
+.suggest button{text-align:left;background:#fff;color:#111827;border:0;border-radius:12px;padding:12px 14px;font-weight:700;min-height:48px}
+.suggest small{display:block;color:#475569;font-weight:600;margin-top:2px}
+.addrresult{margin-top:14px;background:#0b1020;border:1px solid #475569;border-radius:16px;padding:14px}
+.addrresult h4{margin:0 0 4px;font-size:20px;line-height:1.2}.addrresult .sub{color:#fbbf24;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.near{display:grid;gap:8px;margin-top:10px}
+.near button{text-align:left;background:#111827;color:#fff;border:1px solid #475569;border-radius:14px;padding:12px 14px;min-height:52px;font-weight:800}
+.near small{display:block;color:#94a3b8;font-weight:600;margin-top:2px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:80;background:#fbbf24;color:#111827;font-weight:900;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none;max-width:92vw;text-align:center}
 </style></head><body>
 <header class="top"><div class="brand">
@@ -585,11 +598,16 @@ function home(){
  <div class="herocta"><button class="cta" id="randomBtn">🎲 Surprise me with a block</button><button class="cta alt" id="allBtn">See all ${WALKS.length} walks</button></div>
  <svg class="skyline" viewBox="0 0 1080 90" preserveAspectRatio="none" aria-hidden="true"><rect width="1080" height="90" fill="#0b1020"/><g fill="#1e293b"><rect x="0" y="38" width="70" height="52"/><rect x="80" y="18" width="54" height="72"/><rect x="145" y="46" width="80" height="44"/><rect x="240" y="8" width="46" height="82"/><rect x="300" y="34" width="72" height="56"/><rect x="390" y="22" width="52" height="68"/><rect x="455" y="50" width="86" height="40"/><rect x="555" y="14" width="48" height="76"/><rect x="615" y="40" width="76" height="50"/><rect x="705" y="26" width="54" height="64"/><rect x="772" y="48" width="84" height="42"/><rect x="870" y="16" width="50" height="74"/><rect x="932" y="38" width="68" height="52"/><rect x="1010" y="28" width="70" height="62"/></g><g fill="#fbbf24"><circle cx="105" cy="34" r="3"/><circle cx="263" cy="24" r="3"/><circle cx="416" cy="38" r="3"/><circle cx="580" cy="30" r="3"/><circle cx="732" cy="42" r="3"/><circle cx="895" cy="32" r="3"/><circle cx="180" cy="58" r="3"/><circle cx="500" cy="62" r="3"/><circle cx="815" cy="60" r="3"/></g></svg></div>
  <div class="stats"><div class="stat"><b>${WALKS.length}</b><span>Walks</span></div><div class="stat"><b>5</b><span>Boroughs</span></div><div class="stat"><b>${WALKS.reduce((a,w)=>a+w.spots.length,0)}</b><span>Spots</span></div><div class="stat"><b>${visited.size}</b><span>You walked</span></div></div>
- <div class="searchrow"><input id="q" type="search" placeholder="Search Harlem, momos, Apollo, ferry…" value="${esc(query)}" aria-label="Search walks"></div>
+ <div class="addrbox" id="addrBox"><h3>🔎 Search any NYC address</h3>
+ <p>Type any address in the 5 boroughs — your block, grandma's building, that spot you saw — and it pops up with the map, Street View, and the closest walks.</p>
+ <div class="addrrow"><input id="addrQ" type="search" autocomplete="off" placeholder="e.g. 253 W 125th St, Harlem" aria-label="Search any NYC address"><button id="addrBtn">Find it</button></div>
+ <div class="suggest" id="addrSuggest"></div>
+ <div id="addrResult"></div></div>
+ <div class="searchrow"><input id="q" type="search" placeholder="Or search the 31 walks: Harlem, momos, Apollo, ferry…" value="${esc(query)}" aria-label="Search walks"></div>
  <div class="chips">${BOROUGHS.map(b=>`<button class="chip ${filter===b?"on":""}" data-b="${b}">${b==="All"?"🗽 All NYC":b}</button>`).join("")}</div>
  <div id="results"></div>
  <footer>Photos are public-domain, free-license or official city images — credits on each walk. No pirated anything. Check hours before you go; spots and menus change. Built for walking: big buttons, fast load, works on your phone.</footer>`;
- renderResults();
+ renderResults(); wireAddress();
  $("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderResults()});
  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{filter=b.dataset.b;home()});
  $("#randomBtn").onclick=randomWalk;
@@ -654,6 +672,51 @@ function detail(w){
    try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);toast("🔗 Link copied — send it to somebody")}}catch(e){}};
  $("#nextBtn").onclick=randomWalk;$("#backBtn").onclick=()=>{location.hash="#/"};
  setNav("walks");window.scrollTo(0,0);
+}
+
+function distMi(a,b){const R=3958.8,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;const x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function titleCase(s){return String(s||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bNy\b/g,"NY").replace(/\bUsa\b/g,"USA")}
+function showAddress(f){
+ const [lng,lat]=f.geometry.coordinates,pr=f.properties||{};
+ const label=titleCase(pr.label||pr.name||"NYC address");
+ const sub=[pr.neighbourhood,pr.borough,pr.postalcode].filter(Boolean).join(" · ");
+ const near=WALKS.map(w=>({w,d:distMi([lat,lng],w.coords||COORDS[w.id])})).sort((a,b)=>a.d-b.d).slice(0,3);
+ $("#addrSuggest").innerHTML="";
+ $("#addrResult").innerHTML=`<div class="addrresult"><div class="sub">📍 Found it${sub?" · "+esc(sub):""}</div><h4>${esc(label)}</h4>
+ <div style="border-radius:14px;overflow:hidden;border:1px solid #334155;margin-top:10px"><iframe title="Google Map of ${esc(label)}" loading="lazy" style="width:100%;height:300px;border:0;display:block" src="https://maps.google.com/maps?q=${lat},${lng}&z=17&output=embed"></iframe></div>
+ <div class="actions"><a class="act" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}">👀 Street View — stand there</a>
+ <a class="act" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(label)}">🧭 Directions</a></div>
+ <b>Closest walks to this address:</b><div class="near">${near.map(({w,d})=>`<button data-near="${w.id}">🚶 ${esc(w.name)}<small>${esc(w.borough)} · about ${d<0.1?"right here":d.toFixed(1)+" mi away"} · ${esc(w.tag)}</small></button>`).join("")}</div>
+ <div class="credit">Address lookup: NYC GeoSearch (NYC Planning Labs). Map & Street View: Google Maps.</div></div>`;
+ document.querySelectorAll("[data-near]").forEach(b=>b.onclick=()=>{location.hash="#/walk/"+b.dataset.near});
+ $("#addrResult").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function fetchAddr(q,auto){
+ const url="https://geosearch.planninglabs.nyc/v2/"+(auto?"autocomplete":"search")+"?text="+encodeURIComponent(q)+"&size=5";
+ const r=await fetch(url);if(!r.ok)throw new Error("lookup failed");
+ const d=await r.json();return (d.features||[]).filter(f=>f.geometry&&f.geometry.coordinates);
+}
+function addrError(q,msg){
+ $("#addrResult").innerHTML=`<div class="addrresult"><h4>${esc(msg)}</h4><p style="color:#cbd5e1;line-height:1.5">Try adding the borough or ZIP, like “253 W 125th St, Manhattan” — or open it straight in Google Maps:</p>
+ <div class="actions"><a class="act" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(q+" New York NY")}">🗺️ Search “${esc(q)}” in Google Maps</a></div></div>`;
+}
+function wireAddress(){
+ const input=$("#addrQ"),btn=$("#addrBtn"),sug=$("#addrSuggest");if(!input)return;
+ let timer=null,last=[];
+ input.addEventListener("input",()=>{clearTimeout(timer);const q=input.value.trim();
+  if(q.length<4){sug.innerHTML="";return}
+  timer=setTimeout(async()=>{try{last=await fetchAddr(q,true);
+   sug.innerHTML=last.map((f,i)=>{const pr=f.properties||{};return `<button data-sug="${i}">📍 ${esc(titleCase(pr.label||pr.name))}<small>${esc([pr.neighbourhood,pr.borough,pr.postalcode].filter(Boolean).join(" · "))}</small></button>`}).join("");
+   sug.querySelectorAll("[data-sug]").forEach(b=>b.onclick=()=>{input.value=titleCase(last[+b.dataset.sug].properties.label||"");showAddress(last[+b.dataset.sug])});
+  }catch(e){sug.innerHTML=""}},320)});
+ async function go(){const q=input.value.trim();if(!q){toast("Type an NYC address first 📍");input.focus();return}
+  btn.textContent="Finding…";btn.disabled=true;
+  try{const feats=await fetchAddr(q,false);
+   if(feats.length)showAddress(feats[0]);else addrError(q,"Couldn't find that address in NYC 🤔");
+  }catch(e){addrError(q,"Address lookup didn't answer — try again in a sec")}
+  btn.textContent="Find it";btn.disabled=false}
+ btn.onclick=go;
+ input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}});
 }
 function randomWalk(){const w=WALKS[Math.floor(Math.random()*WALKS.length)];location.hash="#/walk/"+w.id;toast("🎲 "+w.name)}
 function setNav(n){document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===n))}
