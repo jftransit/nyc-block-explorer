@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NYC BLOCK EXPLORER — Walk the Block, Hear the Story</title>
+<meta name="description" content="Walk real NYC blocks in Harlem, the Bronx, Brooklyn, Queens, the Lower East Side and Staten Island. Tap spots for history, stories, subway stops, bodegas and landmarks.">
+<meta name="theme-color" content="#0b1020"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NYC Blocks">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1020'/%3E%3Crect x='14' y='38' width='16' height='48' fill='%23fbbf24'/%3E%3Crect x='36' y='22' width='18' height='64' fill='%23f8fafc'/%3E%3Crect x='60' y='46' width='14' height='40' fill='%23ef4444'/%3E%3Ccircle cx='80' cy='24' r='9' fill='%2338bdf8'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}body{margin:0;background:#0b1020;color:#f1f5f9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:#fbbf24}button{font:inherit;cursor:pointer;touch-action:manipulation}
+.top{position:sticky;top:0;z-index:60;background:rgba(11,16,32,.94);backdrop-filter:blur(12px);border-bottom:3px solid #fbbf24;padding:10px 14px}
+.brand{max-width:1080px;margin:auto;display:flex;align-items:center;gap:10px}
+.sign{background:#0f766e;color:#fff;font-weight:900;letter-spacing:.04em;border:2px solid #fff;border-radius:8px;padding:7px 10px;font-size:15px;box-shadow:0 2px 0 #000}
+.brand h1{font-size:19px;margin:0;letter-spacing:.06em;line-height:1.05}.brand small{display:block;color:#fbbf24;font-size:11px;letter-spacing:.16em;font-weight:700;margin-top:3px}
+.brand .sp{flex:1}.iconbtn{background:#1e293b;color:#fff;border:1px solid #475569;border-radius:999px;min-height:44px;padding:8px 14px;font-weight:800}
+main{max-width:1080px;margin:auto;padding:0 14px 96px}
+.hero{margin:16px 0 8px;background:linear-gradient(160deg,#172554,#7c2d12 72%,#991b1b);border:1px solid #475569;border-radius:22px;padding:22px 18px 0;overflow:hidden}
+.hero h2{font-size:clamp(30px,7vw,52px);line-height:.98;margin:0 0 10px;letter-spacing:-.02em}.hero h2 em{color:#fbbf24;font-style:normal}
+.hero p{color:#e2e8f0;font-size:16px;line-height:1.5;margin:0 0 16px;max-width:620px}
+.herocta{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:18px}
+.cta{border:0;border-radius:999px;min-height:48px;padding:12px 18px;font-weight:900;background:#fbbf24;color:#111827}
+.cta.alt{background:#fff;color:#111827}
+.skyline{display:block;width:calc(100% + 36px);margin-left:-18px;height:74px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.stat{background:#111827;border:1px solid #334155;border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font-size:20px;color:#fbbf24}.stat span{font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.searchrow{display:flex;gap:8px;margin:14px 0 10px}
+.searchrow input{flex:1;min-width:0;min-height:50px;border-radius:999px;border:1px solid #475569;background:#111827;color:#fff;padding:0 18px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;border-radius:999px;border:1px solid #475569;background:#111827;color:#e2e8f0;padding:9px 15px;font-weight:800}
+.chip.on{background:#fbbf24;color:#111827;border-color:#fbbf24}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:#111827;border:1px solid #334155;border-radius:20px;overflow:hidden;text-align:left;color:#fff;padding:0;width:100%}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#1e293b}
+.cardbody{padding:14px}.borough{color:#38bdf8;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.card h3{margin:5px 0 6px;font-size:21px;line-height:1.15}.card p{margin:0;color:#cbd5e1;line-height:1.45;font-size:14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.pill{background:#1e293b;border:1px solid #475569;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;color:#e2e8f0}
+.bullets{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.bullet{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;font-weight:900;font-size:14px;color:#fff;border:2px solid rgba(255,255,255,.85)}
+.b-red{background:#ee352e}.b-green{background:#00933c}.b-blue{background:#0039a6}.b-orange{background:#ff6319}.b-purple{background:#b933ad}.b-brown{background:#996633}.b-gray{background:#a7a9ac;color:#111}.b-yellow{background:#fccc0a;color:#111}.b-lightgreen{background:#6cbe45}.b-teal{background:#00add0}
+.empty{background:#111827;border:1px dashed #475569;border-radius:18px;padding:22px;text-align:center;color:#cbd5e1}
+.detailhero{margin:16px 0;border-radius:22px;overflow:hidden;border:1px solid #475569;background:#111827}
+.detailhero img.main{width:100%;height:min(52vw,380px);object-fit:cover;display:block}
+.detailbody{padding:18px}.detailbody h2{font-size:clamp(28px,6vw,42px);margin:6px 0 8px;line-height:1.02}
+.lede{color:#e2e8f0;line-height:1.6;font-size:16px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.act{min-height:48px;border-radius:999px;border:1px solid #475569;background:#1e293b;color:#fff;padding:11px 16px;font-weight:900}
+.act.on{background:#fbbf24;color:#111827;border-color:#fbbf24}
+section.blk{background:#111827;border:1px solid #334155;border-radius:20px;padding:18px;margin:14px 0}
+section.blk h3{margin:0 0 10px;font-size:20px}section.blk p{color:#cbd5e1;line-height:1.65}
+.spot{border:1px solid #334155;background:#0f172a;border-radius:16px;margin:10px 0;overflow:hidden}
+.spot>button{width:100%;background:none;border:0;color:#fff;text-align:left;padding:15px;display:flex;gap:10px;align-items:center;min-height:56px}
+.spot .n{background:#fbbf24;color:#111827;font-weight:900;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.spot b{font-size:16px}.spot small{display:block;color:#94a3b8;margin-top:2px;font-weight:600}
+.spot .chev{margin-left:auto;color:#fbbf24;font-size:20px}
+.spotbody{display:none;padding:0 15px 15px 55px;color:#cbd5e1;line-height:1.6}.spot.open .spotbody{display:block}.spot.open .chev{transform:rotate(90deg)}
+.timeline{border-left:3px solid #fbbf24;margin:8px 0 0 6px;padding-left:18px}
+.timeline div{margin:0 0 14px;position:relative}.timeline div:before{content:"";position:absolute;left:-25px;top:4px;width:11px;height:11px;border-radius:50%;background:#fbbf24}
+.timeline b{color:#fbbf24}.timeline p{margin:3px 0 0}
+.thenow{position:relative;border-radius:16px;overflow:hidden;background:#000}
+.thenow img{width:100%;height:min(56vw,360px);object-fit:cover;display:block}
+.thenow .after{position:absolute;inset:0;overflow:hidden}
+.thenow .after img{width:100%;height:100%}
+.tag{position:absolute;top:10px;background:rgba(0,0,0,.78);color:#fff;font-weight:900;font-size:12px;letter-spacing:.1em;padding:6px 10px;border-radius:999px;z-index:3}
+.tag.l{left:10px}.tag.r{right:10px}
+.thenow input[type=range]{position:absolute;left:12px;right:12px;bottom:12px;width:calc(100% - 24px);z-index:4;accent-color:#fbbf24;height:34px}
+.credit{font-size:12px;color:#94a3b8;line-height:1.5;margin-top:8px}
+.route{counter-reset:step;padding:0;margin:0;list-style:none}
+.route li{counter-increment:step;padding:11px 0 11px 46px;position:relative;color:#cbd5e1;line-height:1.55;border-bottom:1px solid #1e293b}
+.route li:last-child{border:0}.route li:before{content:counter(step);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.eat{display:grid;gap:10px}@media(min-width:640px){.eat{grid-template-columns:1fr 1fr}}
+.eatcard{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px}.eatcard b{font-size:16px}.eatcard p{margin:6px 0 0;font-size:14px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(11,16,32,.96);border-top:1px solid #334155;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav div{max-width:640px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bottomnav button{min-height:50px;border-radius:14px;border:1px solid #334155;background:#111827;color:#e2e8f0;font-weight:900}
+.bottomnav button.on{background:#fbbf24;color:#111827}
+footer{color:#94a3b8;font-size:13px;line-height:1.6;padding:22px 2px}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:80;background:#fbbf24;color:#111827;font-weight:900;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none;max-width:92vw;text-align:center}
+</style></head><body>
+<header class="top"><div class="brand">
+<div class="sign">NYC&nbsp;🗽</div>
+<div><h1>BLOCK EXPLORER<small>WALK IT · TAP IT · HEAR THE STORY</small></h1></div>
+<div class="sp"></div><button class="iconbtn" id="shuffleTop" aria-label="Random block">🎲 Random</button>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<div class="toast" id="toast"></div>
+<nav class="bottomnav"><div>
+<button data-nav="home">🏠 Home</button><button data-nav="walks">🚶 Walks</button><button data-nav="saved">⭐ Saved <span id="savedCount"></span></button>
+</div></nav>
+<script>
+const IMG={
+ apolloNow:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Apollo_Theater_-_Amateur_Night_%40_Nat_King_Cole_Walk_%284593575798%29.jpg/960px-Apollo_Theater_-_Amateur_Night_%40_Nat_King_Cole_Walk_%284593575798%29.jpg?utm_source=en.wikivoyage.org&utm_campaign=index&utm_content=thumbnail",
+ apolloThen:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/View_of_the_Apollo_Theatre_marquee%2C_New_York%2C_N.Y.%2C_between_1946_and_1948_%28William_P._Gottlieb_00141%29.jpg/960px-View_of_the_Apollo_Theatre_marquee%2C_New_York%2C_N.Y.%2C_between_1946_and_1948_%28William_P._Gottlieb_00141%29.jpg?utm_source=en.wikibooks.org&utm_campaign=index&utm_content=thumbnail",
+ orchard:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Orchard_St_looking_south_at_Rivington_St.jpg/960px-Orchard_St_looking_south_at_Rivington_St.jpg?utm_source=en.wikivoyage.org&utm_campaign=index&utm_content=thumbnail",
+ tenement:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/97_Orchard_Street_Front.jpg/500px-97_Orchard_Street_Front.jpg",
+ concourse:"https://www.nyc.gov/assets/ddc/images/content/pages/press-releases/2023/pr-090823-one.jpg",
+ arthur:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Mario%27s_Restaurant_on_Arthur_Avenue_%28Bronx%2C_New_York%29_001.jpg/960px-Mario%27s_Restaurant_on_Arthur_Avenue_%28Bronx%2C_New_York%29_001.jpg",
+ nostrand:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Nostrand_Avenue-Eastern_Parkway.jpg/960px-Nostrand_Avenue-Eastern_Parkway.jpg",
+ coneyNow:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/ConeyIsland_boardwalk.JPG/960px-ConeyIsland_boardwalk.JPG?utm_source=ru.wikiversity.org&utm_campaign=index&utm_content=thumbnail",
+ coneyThen:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Childs%27_Restaurant_%2884184p%29.jpg/960px-Childs%27_Restaurant_%2884184p%29.jpg",
+ parachute:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Coney_Island_Parachute_Jump.JPG/960px-Coney_Island_Parachute_Jump.JPG",
+ roosevelt:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/IND_Queens_Boulevard_Roosevelt_Avenue_Northbound_Platform.jpg/1280px-IND_Queens_Boulevard_Roosevelt_Avenue_Northbound_Platform.jpg",
+ flushingNow:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/NYC_Main_St_Flushing_station_6.jpg/1280px-NYC_Main_St_Flushing_station_6.jpg",
+ flushingThen:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Main_Street%2C_Flushing%2C_Queens%2C_New_York_City_%281920%29.jpg/960px-Main_Street%2C_Flushing%2C_Queens%2C_New_York_City_%281920%29.jpg",
+ astoria:"https://upload.wikimedia.org/wikipedia/commons/2/2e/Astoria-Ditmars_Boulevard.jpg?utm_source=www.wikidata.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+ ferry:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Staten_Island_Ferry.jpg/960px-Staten_Island_Ferry.jpg?utm_source=en.wikivoyage.org&utm_campaign=index&utm_content=thumbnail"
+};
+const WALKS=[
+{id:"harlem-125",name:"125th Street, Harlem",borough:"Manhattan",area:"Harlem",img:IMG.apolloNow,credit:"Apollo Theater photo via Wikimedia Commons (free license). Then photo: William P. Gottlieb, 1946–48, public domain.",
+ tag:"The Apollo, Amateur Night, and the street that made stars.",time:"45–60 min",distance:"0.7 mi",vibe:"Music · History",
+ trains:[["A","blue"],["C","blue"],["B","orange"],["D","orange"],["2","red"],["3","red"]],station:"125 St (A C B D) · 125 St (2 3)",
+ lede:"West 125th is Harlem's main stage. Walk it slow: the Apollo marquee, sidewalk vendors, church hats on Sunday, and a hundred years of Black music, politics and style in a few blocks.",
+ story:"Harlem became the capital of Black America during the Great Migration, and 125th Street was its Broadway. Jazz clubs, theaters, bookstores, soapbox speakers and department stores packed the avenue. The Apollo turned that energy into a proving ground — if this crowd loved you, the world would hear about it. If they didn't, the executioner and his broom made sure everybody knew.",
+ spots:[
+  ["Apollo Theater","253 W 125th St","Opened in 1914 and renamed the Apollo in 1934. Amateur Night launched Ella Fitzgerald, James Brown, Gladys Knight, Luther Vandross and Lauryn Hill. Rub the Tree of Hope stump in the lobby for luck — performers still do."],
+  ["Hotel Theresa","2090 Adam Clayton Powell Jr Blvd","Once called the 'Waldorf of Harlem.' In 1960 Fidel Castro famously moved his UN delegation here after a downtown hotel dispute, and Malcolm X, Langston Hughes and Muhammad Ali all passed through its lobby."],
+  ["Adam Clayton Powell Jr. State Office Building plaza","163 W 125th St","The big plaza across from the Apollo is Harlem's living room — rallies, dominoes, chess, vendors and the statue of Powell, the Harlem congressman who fought for civil rights in Washington."],
+  ["125th Street subway hub","St. Nicholas Ave & Lenox Ave","Two stations, one street: A/C/B/D at St. Nicholas and 2/3 at Lenox. The 2/3 station tiles still carry the old IRT look — look up before you rush out."]],
+ timeline:[["1914","The theater that becomes the Apollo opens on 125th."],
+  ["1934","Amateur Night begins; a shy 17-year-old Ella Fitzgerald wins and changes music."],
+  ["1960","Castro stays at the Hotel Theresa; Harlem becomes world news."],
+  ["Today","The Apollo is a landmark and nonprofit, and 125th is still the walk."]],
+ eat:[["Sylvia's","Queen of Soul Food, on Lenox Ave just north of 125th. Fried chicken, waffles, collards — a Harlem institution since 1962."],
+  ["Corner bodegas & street vendors","Grab a chopped cheese or a fresh juice, then eat it on the plaza and people-watch like a local."]],
+ route:["Start at the Apollo marquee on W 125th and read the names on the Walk of Fame plaques in the sidewalk.","Walk east to Adam Clayton Powell Jr Blvd for the Hotel Theresa corner.","Cross to the plaza, sit a minute, watch the block do its thing.","Finish at Lenox Ave (Malcolm X Blvd) and ride the 2/3 downtown — or keep walking north to Sylvia's."],
+ thenow:{then:IMG.apolloThen,now:IMG.apolloNow,thenLabel:"THEN · 1946–48",nowLabel:"NOW"}},
+
+{id:"les-orchard",name:"Orchard Street, Lower East Side",borough:"Manhattan",area:"Lower East Side",img:IMG.orchard,credit:"Orchard Street and 97 Orchard photos via Wikimedia Commons (free license).",
+ tag:"Tenements, pushcarts, pickles — the immigrant block that built NYC.",time:"45 min",distance:"0.6 mi",vibe:"History · Food",
+ trains:[["F","orange"],["J","brown"],["M","orange"],["Z","brown"],["B","orange"],["D","orange"]],station:"Delancey St (F) · Essex St (J M Z) · Grand St (B D)",
+ lede:"Orchard Street was once one of the densest places on Earth — families stacked in tenements, pushcarts wall to wall, every language on the planet in three blocks. The fire escapes are still there. So is the hustle, just with galleries next to the pickle guys.",
+ story:"In the late 1800s and early 1900s, Jewish, Italian, Irish, German, Chinese and Puerto Rican families landed here first. They worked garment shops, sold from pushcarts, and built unions, theaters and newspapers out of almost nothing. The Tenement Museum at 97 Orchard kept one building almost frozen in time so you can stand in those rooms yourself.",
+ spots:[
+  ["97 Orchard — Tenement Museum","97 Orchard St","Built in 1863, home to thousands of immigrants, then sealed up for decades. Tours take you into restored apartments of real families. Book ahead — it sells out."],
+  ["Orchard & Rivington","The classic corner","Look south: fire escapes, leather shops, bars and boutiques in the same tenements that once held sweatshops. This is the LES in one view."],
+  ["Essex Market","88 Essex St","The market moved into a shiny new home in 2019, but the idea is pure old LES: butchers, bakers, cheese, flowers and lunch counters under one roof."],
+  ["Katz's Delicatessen","205 E Houston St","Since 1888. Pastrami on rye, a ticket you must not lose, and the famous 'I'll have what she's having' table from When Harry Met Sally."]],
+ timeline:[["1863","97 Orchard is built for immigrant families."],
+  ["1888","Katz's opens on Houston Street."],
+  ["Early 1900s","Pushcart markets pack Orchard; the city later moves vendors indoors."],
+  ["Today","Galleries and bars share the block with century-old food shops."]],
+ eat:[["Pickles on Essex","The LES runs on pickles, knishes and bialys. Follow your nose around Essex and Houston."],
+  ["Bodega coffee, LES style","Any corner deli: coffee regular, buttered roll, eat it walking like you live here."]],
+ route:["Start at Delancey/Essex station and come up into the noise.","Walk Orchard from Houston down to Grand, reading the old storefront signs.","Stop at 97 Orchard, then cut to Essex Market for a snack.","Finish with pastrami at Katz's on Houston. Nap optional."]},
+
+{id:"bronx-concourse",name:"Grand Concourse, the Bronx",borough:"Bronx",area:"Concourse",img:IMG.concourse,credit:"Grand Concourse / Loew's Paradise photo: NYC Department of Design and Construction (official city photo).",
+ tag:"Art Deco towers, a movie palace, and the Bronx's grand boulevard.",time:"60 min",distance:"1 mi",vibe:"Architecture · Bronx",
+ trains:[["B","orange"],["D","orange"],["4","green"]],station:"161 St–Yankee Stadium (B D 4) · 167 St (B D)",
+ lede:"The Grand Concourse was built to be the Champs-Élysées of the Bronx — wide, tree-lined, and stacked with Art Deco apartment houses that still look like ocean liners. Walk it and the borough's pride makes sense.",
+ story:"Opened in 1909 and designed by Louis Risse, the Concourse drew middle-class families uptown to elevators, courtyards and marble lobbies. The Loew's Paradise Theatre (1929) was one of New York's great movie palaces — stars, clouds and a clock tower over 188th Street. The Bronx Museum and Yankee Stadium anchor the south end today.",
+ spots:[
+  ["Loew's Paradise Theatre","2403 Grand Concourse at E 188th","A 1929 movie palace with a clock tower and an interior once painted like an Italian garden under a starry sky. Even from the sidewalk, it stops traffic."],
+  ["Art Deco apartment row","Concourse between 161st and 167th","Look for curved corners, porthole windows, brick patterns and grand entrances. This stretch is a landmark district for a reason."],
+  ["Bronx Museum of the Arts","1040 Grand Concourse at 165th","Free contemporary art with a Bronx heart — exhibitions, community programs and a great lobby to cool off in."],
+  ["Yankee Stadium & Heritage Field","161st St & River Ave","The current stadium opened in 2009 across from the original 1923 site, now a ballfield. Game day, the whole Concourse smells like hot dogs."]],
+ timeline:[["1909","The Grand Concourse opens as the Bronx's grand boulevard."],
+  ["1929","Loew's Paradise Theatre opens at 188th Street."],
+  ["1970s","Hard years hit the South Bronx; the Concourse holds on."],
+  ["Today","Landmark Deco rows, the Bronx Museum, and a rebuilt, greener Concourse."]],
+ eat:[["Bodegas on the Concourse","Chopped cheese territory — the Bronx's own sandwich. Order it with everything, hero roll, no debate."],
+  ["188th Street eats","Around Fordham Road you'll find Dominican, Mexican and old-school diner food within a few blocks."]],
+ route:["Ride the B/D to 167 St and walk south on the Concourse median.","Count the Deco details: curves, clocks, courtyard gates.","Stop into the Bronx Museum at 165th.","End at 161st for Yankee Stadium and Heritage Field across the street."]},
+
+{id:"bronx-arthur",name:"Arthur Avenue, Belmont",borough:"Bronx",area:"Belmont · Little Italy",img:IMG.arthur,credit:"Arthur Avenue photo via Wikimedia Commons (free license).",
+ tag:"The real Little Italy — fresh pasta, cigars, and Bronx red sauce.",time:"45–60 min",distance:"0.5 mi",vibe:"Food · Old School",
+ trains:[["B","orange"],["D","orange"],["4","green"]],station:"Fordham Rd (B D 4) + walk · Metro-North Fordham",
+ lede:"Arthur Avenue is where Bronx families have done their Italian shopping for a century — butchers, bakers, pasta makers and pastry shops on one walkable strip, with the Bronx Zoo and Botanical Garden right nearby.",
+ story:"Italian immigrants settled Belmont in the late 1800s, building Our Lady of Mount Carmel church and the shops around it. In 1940 Mayor LaGuardia built the Arthur Avenue Retail Market to get pushcart vendors indoors — it's still the heart of the avenue, full of vendors selling everything from salami to cannoli.",
+ spots:[
+  ["Arthur Avenue Retail Market","2344 Arthur Ave","Indoor market since 1940: meat, cheese, pasta, produce, a cigar roller and lunch counters. Start here, leave with a bag you didn't plan."],
+  ["Our Lady of Mount Carmel","627 E 187th St","The parish church that anchored Belmont's Italian community. The annual feast fills the streets around it."],
+  ["Restaurant Row","Arthur Ave, 186th–189th","Red-sauce institutions shoulder to shoulder. Pick the one with the line of grandmothers — that's the review that matters."],
+  ["Bronx Zoo & NY Botanical Garden","A short walk east","Two of the city's great green escapes flank the neighborhood. Pasta first, then walk it off with the gorillas."]],
+ timeline:[["Late 1800s","Italian families settle Belmont around Mount Carmel church."],
+  ["1940","LaGuardia opens the Arthur Avenue Retail Market."],
+  ["Today","Still a working food neighborhood, not a theme park."]],
+ eat:[["Fresh pasta & mozzarella","Watch it made in the shop windows; buy some for tonight and some for the walk."],
+  ["Cannoli, filled to order","If it's pre-filled and sitting, keep walking. Arthur Ave does it right."]],
+ route:["Start at E 187th and Arthur, church first.","Work the Retail Market slowly — sample, don't rush.","Lunch on Restaurant Row.","Finish with espresso and a cannoli, then stroll toward the Botanical Garden."]},
+
+{id:"brooklyn-bedstuy",name:"Nostrand Avenue, Bed-Stuy",borough:"Brooklyn",area:"Bedford-Stuyvesant",img:IMG.nostrand,credit:"Nostrand Avenue at Eastern Parkway photo via Wikimedia Commons (free license).",
+ tag:"Brownstones, Caribbean bakeries, and Black Brooklyn history.",time:"60 min",distance:"0.9 mi",vibe:"Brownstones · Culture",
+ trains:[["A","blue"],["C","blue"],["2","red"],["3","red"],["4","green"],["5","green"]],station:"Nostrand Ave (A C) · Franklin Ave (2 3 4 5)",
+ lede:"Bed-Stuy is one of the great brownstone neighborhoods in America — block after block of 1800s row houses, stoop life, and a Black cultural history that runs from Weeksville to Biggie.",
+ story:"Free Black landowners founded Weeksville nearby in 1838, one of the first free Black communities in the country. In the 1900s, Bed-Stuy became a center of Black homeownership, churches, jazz and politics — Shirley Chisholm, the first Black woman in Congress, represented this Brooklyn. Caribbean families later added bakeries, roti shops and Carnival energy along Nostrand and Eastern Parkway.",
+ spots:[
+  ["Brownstone blocks","Stuyvesant Heights, around Macon & Decatur","Some of the finest row houses in the city. Walk slow, look at the stoops, cornices and stained glass — and keep voices down, people live here."],
+  ["Nostrand & Eastern Parkway","The crossroads","The parkway's wide malls host chess, dominoes and, on Labor Day, the West Indian Day Parade's river of flags and music."],
+  ["Weeksville Heritage Center","158 Buffalo Ave","Preserved 1800s houses from the free Black village of Weeksville, with tours and programs. A must for NYC history."],
+  ["Franklin Avenue strip","Franklin Ave, Crown Heights edge","Coffee, bars and restaurants in old storefronts — the newer Brooklyn meeting the old, block by block."]],
+ timeline:[["1838","Weeksville founded by free Black landowners."],
+  ["Late 1800s","Brownstone building boom fills Bed-Stuy's blocks."],
+  ["1968","Shirley Chisholm elected to Congress from Brooklyn."],
+  ["Today","Landmark brownstones, Caribbean food, and fierce neighborhood pride."]],
+ eat:[["Caribbean bakeries on Nostrand","Beef patties, coco bread, currant rolls and sorrel. Get the patty in the coco bread. Trust."],
+  ["Roti shops","Goat roti, doubles, buss-up-shut — Nostrand Ave is a whole Caribbean food crawl."]],
+ route:["Start at Nostrand Ave (A/C) and walk the brownstone side streets first.","Come back to Nostrand for bakery stops.","Walk Eastern Parkway's mall toward Franklin Ave.","If you have time, detour to Weeksville — it's the history lesson that sticks."]},
+
+{id:"brooklyn-coney",name:"Coney Island Boardwalk",borough:"Brooklyn",area:"Coney Island",img:IMG.coneyNow,credit:"Boardwalk, Childs Restaurant and Parachute Jump photos via Wikimedia Commons (free license / public domain).",
+ tag:"Hot dogs, the Cyclone, and America's playground since the 1800s.",time:"60–90 min",distance:"1.2 mi",vibe:"Beach · Rides · Food",
+ trains:[["D","orange"],["F","orange"],["N","yellow"],["Q","yellow"]],station:"Coney Island–Stillwell Ave (D F N Q)",
+ lede:"Coney Island invented the American amusement park. The boardwalk still runs on salt air, fried food, arcade noise and the Cyclone's wooden roar — exactly as it should.",
+ story:"By the early 1900s, millions rode the subway to Coney's giant parks — Steeplechase, Luna Park and Dreamland, lit by a million bulbs. The parks burned or closed, but the boardwalk, the Cyclone (1927), the Wonder Wheel (1920) and Nathan's hot dogs (1916) carried the legend. The Parachute Jump, a 1939 World's Fair tower, still stands guard over the beach.",
+ spots:[
+  ["Stillwell Avenue station","Surf Ave & Stillwell Ave","One of the great subway terminals — trains from four lines roll in over the neighborhood. The ride out on the F or Q is half the show."],
+  ["Nathan's Famous","1310 Surf Ave","Hot dogs since 1916 and home of the July 4th eating contest. Order at the original corner stand, eat standing up."],
+  ["The Cyclone & Luna Park","Surf Ave at W 10th","The 1927 wooden coaster still rattles your bones the honest way. The Wonder Wheel has been turning since 1920."],
+  ["Parachute Jump","Boardwalk at W 16th","A 250-foot 1939 World's Fair tower, moved to Coney in 1941. It doesn't drop riders anymore — it's Brooklyn's Eiffel Tower now."]],
+ timeline:[["1916","Nathan's starts selling hot dogs on Surf Avenue."],
+  ["1920–27","Wonder Wheel and Cyclone open; both still run."],
+  ["1939–41","Parachute Jump debuts at the World's Fair, moves to Coney."],
+  ["Today","Boardwalk, beach, rides and Russian bakeries on Brighton Beach next door."]],
+ eat:[["Nathan's hot dog + fries","With mustard and sauerkraut, the original way. Lemonade if it's hot."],
+  ["Brighton Beach bakeries","Walk east on the boardwalk for piroshki, pelmeni and Russian pastries."]],
+ route:["Arrive at Stillwell Ave and walk Surf Ave past Nathan's.","Cut to the boardwalk and head west toward the Parachute Jump.","Ride the Cyclone or Wonder Wheel if the line allows.","Walk east to Brighton Beach for a second lunch. Beach dip optional but encouraged."],
+ thenow:{then:IMG.coneyThen,now:IMG.coneyNow,thenLabel:"THEN · OLD CONEY",nowLabel:"NOW · BOARDWALK"}},
+
+{id:"queens-jacksonheights",name:"Roosevelt Avenue, Jackson Heights",borough:"Queens",area:"Jackson Heights",img:IMG.roosevelt,credit:"Roosevelt Avenue station photo via Wikimedia Commons (free license).",
+ tag:"The 7 train, momos, tacos, and the most diverse blocks in NYC.",time:"60 min",distance:"0.8 mi",vibe:"Food · The 7 Train",
+ trains:[["7","purple"],["E","blue"],["F","orange"],["M","orange"],["R","yellow"]],station:"Jackson Hts–Roosevelt Ave / 74 St–Broadway (7 E F M R)",
+ lede:"Under the elevated 7 train, Roosevelt Avenue runs through one of the most diverse neighborhoods on Earth — Colombian bakeries, Mexican tacos, Tibetan momos, Indian sweets and Filipino food within a few blocks.",
+ story:"Jackson Heights was built in the 1920s as a garden-apartment suburb for Manhattan commuters — brick buildings around private gardens, now a historic district. Immigration rewrote the avenue below: South Asian, Latino, East Asian and Himalayan communities made Roosevelt Ave a food destination New Yorkers cross boroughs for. Diversity Plaza, by the station, is the neighborhood's front porch.",
+ spots:[
+  ["74th St–Roosevelt Ave station","Broadway & Roosevelt Ave","Five lines, one giant hub, and the elevated 7 rattling overhead. The transfer itself is a people-watching masterclass."],
+  ["Diversity Plaza","37th Rd between 73rd & 74th","A pedestrian plaza of food carts, chess games, festivals and every language in Queens. Start your eating here."],
+  ["Historic garden apartments","37th Ave & side streets, 76th–88th","Walk north off the avenue: 1920s brick buildings, gardens, and the quiet, leafy Jackson Heights the brochures promised."],
+  ["Roosevelt Ave food crawl","74th to 90th under the el","Tacos al pastor, arepas, momos, chaat, halo-halo. Bring cash, bring friends, share everything."]],
+ timeline:[["1920s","Garden apartments built for subway commuters."],
+  ["1960s–90s","Immigration transforms Roosevelt Avenue's storefronts."],
+  ["Today","A historic district above, a world food fair below."]],
+ eat:[["Momos & Himalayan food","Around 37th Rd and 74th — steamed, fried, with the spicy tomato chutney."],
+  ["Taco trucks under the el","Follow the smoke and the line. Al pastor off the trompo if you see one."]],
+ route:["Come up at Roosevelt Ave/74th and start in Diversity Plaza.","Eat your way east under the 7 train to about 82nd St.","Turn north to 37th Ave for the quiet garden-apartment blocks.","Ride the 7 back — elevated views the whole way to Manhattan."]},
+
+{id:"queens-flushing",name:"Main Street, Flushing",borough:"Queens",area:"Flushing",img:IMG.flushingNow,credit:"Flushing station and 1920 Main Street photos via Wikimedia Commons (free license / public domain).",
+ tag:"The end of the 7, legendary food courts, and 1657 history.",time:"60 min",distance:"0.7 mi",vibe:"Food · History",
+ trains:[["7","purple"]],station:"Flushing–Main St (7) · LIRR Flushing–Main St",
+ lede:"Main Street, Flushing is a city within the city — one of the great Chinatowns of the world, packed around the last stop of the 7 train, with food courts that food writers pilgrimage to.",
+ story:"Flushing is older than the United States: in 1657, townspeople signed the Flushing Remonstrance, an early stand for religious freedom in America. Dutch and English farms became a streetcar suburb, then — after the 1964 World's Fair nearby and decades of immigration — a hub for Chinese, Korean and other Asian communities. The old town hall, churches and the Bowne House still stand minutes from the dumpling lines.",
+ spots:[
+  ["Flushing–Main St station","Main St & Roosevelt Ave","The 7 train's terminus since 1928. Come up the stairs and you're in the middle of it all instantly."],
+  ["Food courts of Main Street","Main St & 40th Rd area","Basement and mall food courts with hand-pulled noodles, soup dumplings, Taiwanese fried chicken and more. Cash helps; pointing works."],
+  ["Flushing Town Hall","137-35 Northern Blvd","An 1862 landmark hosting concerts and exhibitions — a reminder of old Flushing, a short walk from the crowds."],
+  ["Bowne House & Quaker Meeting House","37-01 Bowne St / Northern Blvd","Among the oldest houses in NYC (1661) and a 1694 meeting house tied to the Remonstrance story. Check tour hours before you go."]],
+ timeline:[["1657","Flushing Remonstrance — an early American plea for religious freedom."],
+  ["1928","The 7 train reaches Main Street; Flushing booms."],
+  ["1964","World's Fair in nearby Flushing Meadows–Corona Park."],
+  ["Today","One of the world's great food neighborhoods at the end of the line."]],
+ eat:[["Soup dumplings & noodles","Pick the food-court stall with the longest line of aunties. Order more than you think."],
+  ["Bubble tea & bakeries","Main Street runs on milk tea, pork buns and egg tarts. Dessert is not optional."]],
+ route:["Ride the 7 to the last stop — window seat for the elevated views.","Dive into a Main Street food court for round one.","Walk to Flushing Town Hall and the old houses for the history layer.","Back to Main St for bubble tea and the train home."],
+ thenow:{then:IMG.flushingThen,now:IMG.flushingNow,thenLabel:"THEN · 1920",nowLabel:"NOW"}},
+
+{id:"queens-astoria",name:"Ditmars Boulevard, Astoria",borough:"Queens",area:"Astoria",img:IMG.astoria,credit:"Astoria–Ditmars Boulevard photo via Wikimedia Commons (free license).",
+ tag:"Greek tavernas, the last N stop, and Astoria Park sunsets.",time:"60 min",distance:"1 mi",vibe:"Food · Waterfront",
+ trains:[["N","yellow"],["W","yellow"]],station:"Astoria–Ditmars Blvd (N W)",
+ lede:"Astoria is Queens at its most relaxed: Greek bakeries and tavernas, Middle Eastern sweets, Italian delis, and a waterfront park under the Hell Gate Bridge — all off the last stop of the N train.",
+ story:"Astoria grew with the elevated line in the 1910s, drawing Greek, Italian, Irish and later Egyptian, Brazilian, Mexican and Bangladeshi families. Ditmars Boulevard became its main street of cafes and bakeries, while Astoria Park — with its huge 1936 pool and Hell Gate Bridge views — became the neighborhood's backyard.",
+ spots:[
+  ["Astoria–Ditmars Blvd station","31st St & Ditmars Blvd","The N/W terminus, elevated over 31st Street. The ride through Astoria on the el is a tour by itself."],
+  ["Ditmars Boulevard strip","Ditmars Blvd, 31st St to Steinway","Bakeries, tavernas, coffee shops and delis. Greek frappe, baklava, and a slow afternoon are the local sport."],
+  ["Astoria Park","19th St & 23rd Ave","Lawns, a running track, the city's largest pool, and postcard views of the Hell Gate and RFK bridges. Sunset here is elite."],
+  ["Museum of the Moving Image","36-01 35th Ave","A few stops south at Steinway: film, TV and video game history in a former movie studio. Worth the detour."]],
+ timeline:[["1917","The elevated line reaches Ditmars; Astoria booms."],
+  ["1936","Astoria Pool opens for the Olympic trials."],
+  ["Today","A food neighborhood from everywhere, still village-paced."]],
+ eat:[["Greek bakery run","Spanakopita, baklava and a freddo espresso on Ditmars. Sit outside if you can."],
+  ["Taverna dinner","Grilled octopus, lemon potatoes, whole fish — Astoria does Greek food like nowhere else in the city."]],
+ route:["Ride the N/W to Ditmars and walk the boulevard west.","Bakery stop, then keep going toward the water.","End at Astoria Park under the Hell Gate Bridge for golden hour.","Walk back up Ditmars for dinner."]},
+
+{id:"si-stgeorge",name:"St. George, Staten Island",borough:"Staten Island",area:"St. George",img:IMG.ferry,credit:"Staten Island Ferry photo via Wikimedia Commons (free license).",
+ tag:"A free ferry, harbor views, and the island's front door.",time:"60–90 min",distance:"0.8 mi + ferry",vibe:"Ferry · Views",
+ trains:[["SIR","blue"]],station:"St. George (Staten Island Railway) · Ferry to Whitehall, Manhattan",
+ lede:"The best free ride in New York drops you in St. George — a hilltop neighborhood of Victorian houses, a minor-league ballpark, and harbor views that Manhattan pays rent for.",
+ story:"St. George grew in the late 1800s as a ferry suburb, with grand houses on the hill and the borough's civic center by the terminal. The Staten Island Ferry has run since 1817 in some form; today it's free, 24 hours, and sails right past the Statue of Liberty. The Staten Island Railway — the borough's own train line — starts here and runs the island's spine.",
+ spots:[
+  ["Staten Island Ferry","Whitehall Terminal, Manhattan → St. George","Free, about 25 minutes, Statue of Liberty views on the starboard side going out. Stand on the outer deck like you mean it."],
+  ["St. George Terminal & SIR","1 Bay St","Ferry, buses and the Staten Island Railway in one hub. The SIR is a real railroad hiding in the subway map."],
+  ["Borough Hall & the hill","Richmond Terrace & Stuyvesant Pl","Climb the hill for Victorian houses, the 1906 Borough Hall murals, and views back across the harbor."],
+  ["SIUH Community Park ballpark","75 Richmond Terrace","Home of the Staten Island FerryHawks, with Manhattan as the outfield backdrop. Cheap tickets, million-dollar view."]],
+ timeline:[["1817","Ferry service begins between Manhattan and Staten Island."],
+  ["Late 1800s","St. George builds up as a ferry suburb of grand houses."],
+  ["Today","Free ferry, ballpark, and a hilltop neighborhood on the rise."]],
+ eat:[["Terminal & Bay Street bites","Coffee and a snack for the ferry, then explore Bay Street's cafes and restaurants."],
+  ["Sri Lankan food, Tompkinsville","A short walk south: one of NYC's great under-the-radar food strips. Hoppers and curries worth the trip alone."]],
+ route:["Ferry from Whitehall Terminal — outer deck, camera ready.","Arrive St. George, walk Richmond Terrace to the ballpark.","Climb Stuyvesant Place for the houses and harbor view.","Eat in Tompkinsville, then ferry back at golden hour."]}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let saved=new Set(JSON.parse(localStorage.getItem("nycblocks-saved")||"[]"));
+let visited=new Set(JSON.parse(localStorage.getItem("nycblocks-visited")||"[]"));
+let filter="All",query="";
+const BOROUGHS=["All","Manhattan","Bronx","Brooklyn","Queens","Staten Island"];
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2400)}
+function bullets(w){return `<div class="bullets">${w.trains.map(([n,c])=>`<span class="bullet b-${c}" title="${esc(n)} train">${esc(n)}</span>`).join("")}<span style="color:#94a3b8;font-size:12px;font-weight:700">${esc(w.station)}</span></div>`}
+function card(w){return `<button class="card" data-open="${w.id}" aria-label="Open ${esc(w.name)}">
+<img loading="lazy" src="${w.img}" alt="${esc(w.name)}">
+<div class="cardbody"><div class="borough">${esc(w.borough)} · ${esc(w.area)} ${visited.has(w.id)?"· ✅ walked":""} ${saved.has(w.id)?"· ⭐":""}</div>
+<h3>${esc(w.name)}</h3><p>${esc(w.tag)}</p>
+<div class="meta"><span class="pill">🚶 ${esc(w.time)}</span><span class="pill">📍 ${esc(w.distance)}</span><span class="pill">${esc(w.vibe)}</span></div>
+${bullets(w)}</div></button>`}
+function filtered(){return WALKS.filter(w=>(filter==="All"||w.borough===filter)&&(!query||(w.name+" "+w.area+" "+w.borough+" "+w.tag+" "+w.spots.map(s=>s[0]).join(" ")).toLowerCase().includes(query)))}
+function home(){
+ $("#app").innerHTML=`
+ <div class="hero"><h2>Walk the block.<br><em>Hear the story.</em></h2>
+ <p>Real NYC blocks in every borough — Harlem to St. George. Tap a walk, tap the spots, get the history, the subway stop, the bodega order, and the then-vs-now.</p>
+ <div class="herocta"><button class="cta" id="randomBtn">🎲 Surprise me with a block</button><button class="cta alt" id="allBtn">See all ${WALKS.length} walks</button></div>
+ <svg class="skyline" viewBox="0 0 1080 90" preserveAspectRatio="none" aria-hidden="true"><rect width="1080" height="90" fill="#0b1020"/><g fill="#1e293b"><rect x="0" y="38" width="70" height="52"/><rect x="80" y="18" width="54" height="72"/><rect x="145" y="46" width="80" height="44"/><rect x="240" y="8" width="46" height="82"/><rect x="300" y="34" width="72" height="56"/><rect x="390" y="22" width="52" height="68"/><rect x="455" y="50" width="86" height="40"/><rect x="555" y="14" width="48" height="76"/><rect x="615" y="40" width="76" height="50"/><rect x="705" y="26" width="54" height="64"/><rect x="772" y="48" width="84" height="42"/><rect x="870" y="16" width="50" height="74"/><rect x="932" y="38" width="68" height="52"/><rect x="1010" y="28" width="70" height="62"/></g><g fill="#fbbf24"><circle cx="105" cy="34" r="3"/><circle cx="263" cy="24" r="3"/><circle cx="416" cy="38" r="3"/><circle cx="580" cy="30" r="3"/><circle cx="732" cy="42" r="3"/><circle cx="895" cy="32" r="3"/><circle cx="180" cy="58" r="3"/><circle cx="500" cy="62" r="3"/><circle cx="815" cy="60" r="3"/></g></svg></div>
+ <div class="stats"><div class="stat"><b>${WALKS.length}</b><span>Walks</span></div><div class="stat"><b>5</b><span>Boroughs</span></div><div class="stat"><b>${WALKS.reduce((a,w)=>a+w.spots.length,0)}</b><span>Spots</span></div><div class="stat"><b>${visited.size}</b><span>You walked</span></div></div>
+ <div class="searchrow"><input id="q" type="search" placeholder="Search Harlem, momos, Apollo, ferry…" value="${esc(query)}" aria-label="Search walks"></div>
+ <div class="chips">${BOROUGHS.map(b=>`<button class="chip ${filter===b?"on":""}" data-b="${b}">${b==="All"?"🗽 All NYC":b}</button>`).join("")}</div>
+ <div id="results"></div>
+ <footer>Photos are public-domain, free-license or official city images — credits on each walk. No pirated anything. Check hours before you go; spots and menus change. Built for walking: big buttons, fast load, works on your phone.</footer>`;
+ renderResults();
+ $("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderResults()});
+ document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{filter=b.dataset.b;home()});
+ $("#randomBtn").onclick=randomWalk;
+ $("#allBtn").onclick=()=>{filter="All";query="";home();window.scrollTo({top:420,behavior:"smooth"})};
+ setNav("home");
+}
+function renderResults(){
+ const list=filtered(),el=$("#results");if(!el)return;
+ el.innerHTML=list.length?`<div class="grid">${list.map(card).join("")}</div>`
+ :`<div class="empty"><h3>No block matches that — yet.</h3><p>Try “Harlem”, “food”, “ferry” or clear the search.</p><button class="cta" onclick="query='';filter='All';home()">Show every walk</button></div>`;
+ el.querySelectorAll("[data-open]").forEach(c=>c.onclick=()=>{location.hash="#/walk/"+c.dataset.open});
+}
+function savedPage(){
+ const list=WALKS.filter(w=>saved.has(w.id));
+ $("#app").innerHTML=`<div class="hero"><h2>Your <em>saved blocks</em> ⭐</h2><p>${list.length?list.length+" walk(s) saved on this phone. Tap one and go.":"Nothing saved yet. Open a walk and tap ⭐ Save — it stays right here on your phone."}</p></div>
+ <div style="height:14px"></div>${list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<div class="empty"><button class="cta" onclick="location.hash='#/'">Find a block to walk</button></div>`}`;
+ document.querySelectorAll("[data-open]").forEach(c=>c.onclick=()=>{location.hash="#/walk/"+c.dataset.open});
+ setNav("saved");
+}
+function detail(w){
+ const tn=w.thenow?`<section class="blk"><h3>🕰️ Then vs. now — drag the slider</h3>
+ <div class="thenow"><img src="${w.thenow.then}" alt="Then: ${esc(w.name)}"><div class="after" id="after" style="clip-path:inset(0 0 0 50%)"><img src="${w.thenow.now}" alt="Now: ${esc(w.name)}"></div>
+ <span class="tag l">${esc(w.thenow.thenLabel)}</span><span class="tag r">${esc(w.thenow.nowLabel)}</span>
+ <input type="range" min="0" max="100" value="50" id="tnRange" aria-label="Then versus now slider"></div>
+ <div class="credit">${esc(w.credit)}</div></section>`:"";
+ $("#app").innerHTML=`
+ <div class="detailhero"><img class="main" src="${w.img}" alt="${esc(w.name)}">
+ <div class="detailbody"><div class="borough">${esc(w.borough)} · ${esc(w.area)}</div><h2>${esc(w.name)}</h2>
+ <p class="lede">${esc(w.lede)}</p>
+ <div class="meta"><span class="pill">🚶 ${esc(w.time)}</span><span class="pill">📍 ${esc(w.distance)}</span><span class="pill">${esc(w.vibe)}</span></div>
+ ${bullets(w)}
+ <div class="actions">
+  <button class="act ${saved.has(w.id)?"on":""}" id="saveBtn">${saved.has(w.id)?"⭐ Saved":"☆ Save this walk"}</button>
+  <button class="act ${visited.has(w.id)?"on":""}" id="visitBtn">${visited.has(w.id)?"✅ Walked it":"Mark as walked"}</button>
+  <button class="act" id="shareBtn">↗ Share</button>
+  <a class="act" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(w.name+" New York NY")}">🗺️ Open in Maps</a>
+ </div>
+ <div class="credit">${esc(w.credit)}</div></div></div>
+ ${tn}
+ <section class="blk"><h3>📖 The story of this block</h3><p>${esc(w.story)}</p></section>
+ <section class="blk"><h3>👆 Tap the spots</h3>
+ ${w.spots.map((s,i)=>`<div class="spot"><button aria-expanded="false"><span class="n">${i+1}</span><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span><span class="chev">›</span></button><div class="spotbody">${esc(s[2])}</div></div>`).join("")}
+ </section>
+ <section class="blk"><h3>🥪 Eat & drink like a local</h3><div class="eat">
+ ${w.eat.map(e=>`<div class="eatcard"><b>${esc(e[0])}</b><p>${esc(e[1])}</p></div>`).join("")}</div></section>
+ <section class="blk"><h3>⏳ Timeline</h3><div class="timeline">
+ ${w.timeline.map(t=>`<div><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div>`).join("")}</div></section>
+ <section class="blk"><h3>🚶 Walk it, step by step</h3><ol class="route">
+ ${w.route.map(r=>`<li>${esc(r)}</li>`).join("")}</ol>
+ <div class="actions"><button class="act" id="nextBtn">🎲 Next random block</button><button class="act" id="backBtn">← All walks</button></div></section>`;
+ document.querySelectorAll(".spot>button").forEach(b=>b.onclick=()=>{const s=b.parentElement;s.classList.toggle("open");b.setAttribute("aria-expanded",s.classList.contains("open"))});
+ const first=document.querySelector(".spot");if(first){first.classList.add("open");first.querySelector("button").setAttribute("aria-expanded","true")}
+ const range=$("#tnRange");if(range)range.addEventListener("input",()=>{$("#after").style.clipPath=`inset(0 0 0 ${range.value}%)`});
+ $("#saveBtn").onclick=()=>{saved.has(w.id)?saved.delete(w.id):saved.add(w.id);localStorage.setItem("nycblocks-saved",JSON.stringify([...saved]));updateSavedCount();toast(saved.has(w.id)?"⭐ Saved — find it in Saved below":"Removed from Saved");detail(w)};
+ $("#visitBtn").onclick=()=>{visited.has(w.id)?visited.delete(w.id):visited.add(w.id);localStorage.setItem("nycblocks-visited",JSON.stringify([...visited]));toast(visited.has(w.id)?"✅ Nice — block walked!":"Unmarked");detail(w)};
+ $("#shareBtn").onclick=async()=>{const data={title:"NYC Block Explorer — "+w.name,text:w.name+": "+w.tag,url:location.href};
+   try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);toast("🔗 Link copied — send it to somebody")}}catch(e){}};
+ $("#nextBtn").onclick=randomWalk;$("#backBtn").onclick=()=>{location.hash="#/"};
+ setNav("walks");window.scrollTo(0,0);
+}
+function randomWalk(){const w=WALKS[Math.floor(Math.random()*WALKS.length)];location.hash="#/walk/"+w.id;toast("🎲 "+w.name)}
+function setNav(n){document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===n))}
+function updateSavedCount(){$("#savedCount").textContent=saved.size?"("+saved.size+")":""}
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
+ if(b.dataset.nav==="saved")location.hash="#/saved";
+ else if(b.dataset.nav==="walks"){location.hash="#/";setTimeout(()=>window.scrollTo({top:420,behavior:"smooth"}),60)}
+ else location.hash="#/";
+});
+$("#shuffleTop").onclick=randomWalk;
+function router(){
+ const h=location.hash||"#/";
+ if(h.startsWith("#/walk/")){const w=WALKS.find(x=>x.id===h.slice(7));if(w)return detail(w)}
+ if(h==="#/saved")return savedPage();
+ home();
+}
+window.addEventListener("hashchange",router);
+updateSavedCount();router();
+</script></body></html>
